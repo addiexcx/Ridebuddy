@@ -1030,7 +1030,7 @@ function aiPool(){
   return pool;
 }
 const mainReason = P => (P.factors.find(f => f[1] > 0 && !f[0].startsWith("Safety score")) || P.factors.find(f => f[1] > 0) || P.factors[0] || [""])[0];
-const AIV = [["1","Forecast"],["2","Risk map"],["3","Action queue"],["4","Compact"]];
+const AIV = [["1","Forecast"],["2","Risk map"],["3","Action queue"]];
 function aiRiskMap(pool){
   const w = 620, h = 330, L = 44, T = 14, R = 16, B = 34;
   const X = v => L + (v - 20) / 80 * (w - L - R), Y = v => T + (100 - v) / 100 * (h - T - B);
