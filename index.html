@@ -13,14 +13,13 @@
   --ink:#0f0f0f; --black:#000000; --g5e:#5e5e5e; --g8a:#8a8a8a; --g8f:#8f8f8f; --line:#ececec; --line2:#e0e0e0;
   --navy:#034373; --navy-bg:#f5fbff; --red:#df0021; --blue:#076bb6; --sky:#97b9df; --tile:#f2f1f1;
   --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; color-scheme:light;
-  fit();
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
 :focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .stage{padding:0;display:flex;justify-content:center}
-.app{position:relative;width:100%;max-width:1680px;min-width:1200px;display:flex;background:#fff;overflow:hidden;flex:none}
+.app{position:relative;width:100%;max-width:1680px;min-width:1200px;display:flex;background:#fff;overflow:clip;flex:none}
 .app-inner{display:flex;width:100%}
 .main{min-width:0}
 /* Left menu */
@@ -37,6 +36,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .mi .grow{flex:1}
 .badge{background:#e8456b;color:#fff;border-radius:999px;padding:1px 6px;font-size:10px;font-weight:600;line-height:13px}
 .left .spacer{flex:1}
+.app-inner{align-items:flex-start}
+.left{position:sticky;top:0;height:calc(100vh / var(--z, 1));overflow-y:auto;border-right:0}
+.main{border-left:1px solid var(--line);align-self:stretch}
 .left .rule{height:1px;background:var(--line);flex:none}
 /* Main */
 .main{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -821,8 +823,9 @@ function go(route){ S.open = null; S.sel.clear(); S.saved = false; S.pop = null;
 const routeOf = h => (h === "overview" || h === "profile" || h === "counselling" || SCREENS[h]) ? h : "overview";
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); S.route = routeOf(h); if (SCREENS[S.route]) S.lastReg = S.route; S.sel.clear(); S.saved = false; S.pop = null; S.modal = false; rowsScroll = 0; render(); });
 function sizeXr(){ const t = document.getElementById("tablex"), x = document.querySelector(".xr"); if (t && x) x.style.setProperty("--tw", t.clientWidth + "px"); }
-function fit(){ const s = Math.min(1, window.innerWidth / 1200); app.style.zoom = s; sizeXr(); }
+function fit(){ const s = Math.min(1, window.innerWidth / 1200); app.style.zoom = s; app.style.setProperty("--z", s); sizeXr(); }
 window.addEventListener("resize", fit);
+fit();
 
 app.addEventListener("click", e => {
   const pb = e.target.closest("[data-profile],[data-clog]");
